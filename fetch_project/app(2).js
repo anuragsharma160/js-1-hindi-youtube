@@ -2190,4 +2190,102 @@
 // let rate =
 // ( let rate = just below let data = await response.json() )
 // 1:09:22
+// let rate will be data ke andar se
+// let rate = data
+// let rate = data[]
+// ( https://api.frankfurter.dev/v2/rates gives array of objects )
 
+// jo bhi humara to wali currency hai
+// yani to wali currency yahan pe (bc o/p)
+// INR hai ( open bc o/p rate: 93 ) 
+// (rate: 93 ko INR bol rahi hai mam, mam ke bc o/p mei inr hai)
+
+// if i make it (to wali currency) ( open bc o/p rate: 93 )
+// lets suppose Japanese Yen (JPY) (2nd select)
+// click on Get Exchange Rate button
+// ( {date: '2026-11-30', base: 'USD', quote: 'JPY', rate: 159.64} , bc o/p )
+// to iss bar to wali currency kya hogi
+// JPY hogi (quote: "JPY" rate: 159.64) ( open bc o/p )
+// ( 1:09:38 )
+
+// to jo bhi humari to wali currency hai ( toCurr )
+// let rate = data[toCurr]
+// uski value hai
+// let rate = data[toCurr.value]
+// use hum toLowerCase mei agar convert karein
+// let rate = data[toCurr.value.toLowerCase()]
+
+// to iss index ( let rate = data[toCurr.value.toLowerCase()] mei toCurr.value.toLowerCase() )
+// par
+// basically iss key ( let rate = data[toCurr.value.toLowerCase()] mei toCurr.value.toLowerCase() )
+// par
+// humara data ( let data = await response.json() )
+// humara rate ( let rate = data[toCurr.value.toLowerCase()] )
+// available hoga
+
+// to finally hum apne sirf
+// jo exchange rate hai
+// use print karwa sakte hai
+// console.log(data); ko console.log(rate) kar diya
+
+// let rate = data[toCurr.value.toLowerCase()]
+// console.log(rate)
+
+
+
+
+// const BASE_URL = "https://api.frankfurter.dev/v2/providers/ecb/rate";
+
+// const dropdowns = document.querySelectorAll(".dropdown select");
+// const btn = document.querySelector("form button");
+// const fromCurr = document.querySelector(".from select");
+// const toCurr = document.querySelector(".to select")
+
+
+// for (const select of dropdowns) {
+//   for (const currCode in countryList) {
+//     let newOption = document.createElement("option");
+//     newOption.innerText = currCode;
+//     newOption.value = currCode;
+//     if (select.name === "from" && currCode === "USD") {
+//       newOption.selected = "selected";
+//     } else if (select.name === "to" && currCode === "INR") {
+//       newOption.selected = "selected";
+//     }
+//     select.append(newOption);
+//   }
+
+//   select.addEventListener("change", (evt) => {
+//     updateFlag(evt.target);
+//   });
+// }
+
+// const updateFlag = (element) => {
+//   let currCode = element.value;
+//   let countryCode = countryList[currCode];
+//   let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+//   let img = element.parentElement.querySelector("img");
+//   img.src = newSrc;
+// };
+
+// btn.addEventListener("click", async (evt) => {
+//   evt.preventDefault();
+//   let amount = document.querySelector(".amount input");
+//   let amtVal = amount.value;
+//   if (amtVal === "" || amtVal < 0) {
+//     amtVal = 1;
+//     amount.value = "1";
+//   }
+
+// //   console.log(fromCurr.value, toCurr.value)
+//   const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}.json`
+//   let response = await fetch(URL)
+//   let data = await response.json()
+//   let rate = data[toCurr.value.toLowerCase()]
+//   console.log(rate);
+// });
+
+// save and refresh
+// Get Exchange Rate click
+// exchange rate kya hai
+// (1:10:00)

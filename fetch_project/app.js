@@ -45,5 +45,6 @@ btn.addEventListener("click", async (evt) => {
   const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}.json`
   let response = await fetch(URL)
   let data = await response.json()
-  console.log(data);
+  let rate = data[toCurr.value.toLowerCase()]
+  console.log(rate);
 });
