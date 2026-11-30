@@ -1635,5 +1635,559 @@
 
 // 1:06:27
 
+// hume iss URL ke upar ( const URL = `BASE_URL/${fromCurr}/${toCurr}.json` ya
+// const URL = `BASE_URL/${fromCurr}/${toCurr}.json` mei BASE_URL )
+// achha yahan ( const URL = `BASE_URL/${fromCurr}/${toCurr}.json` )
+// BASE_URL bhi ek variable hai
+// ( so wrap BASE_URL in ${} )
 
+// const URL = `${BASE_URL}/${fromCurr}/${toCurr}.json` or `${BASE_URL}/${fromCurr}/${toCurr}`
+
+// to basically hume iss url 
+// ( const URL = `${BASE_URL}/${fromCurr}/${toCurr}.json` or `${BASE_URL}/${fromCurr}/${toCurr}` )
+// ke upar request bhejni hai
+// fetch jo API hum use karenge
+// fetch API wo iss url
+// ( const URL = `${BASE_URL}/${fromCurr}/${toCurr}.json` or `${BASE_URL}/${fromCurr}/${toCurr}` )
+// ke upar use karenge
+
+// const BASE_URL = "https://api.frankfurter.dev/v2/providers/ecb/rate";
+
+// const dropdowns = document.querySelectorAll(".dropdown select");
+// const btn = document.querySelector("form button");
+// const fromCurr = document.querySelector(".from select");
+
+// for (const select of dropdowns) {
+//   for (const currCode in countryList) {
+//     let newOption = document.createElement("option");
+//     newOption.innerText = currCode;
+//     newOption.value = currCode;
+//     if (select.name === "from" && currCode === "USD") {
+//       newOption.selected = "selected";
+//     } else if (select.name === "to" && currCode === "INR") {
+//       newOption.selected = "selected";
+//     }
+//     select.append(newOption);
+//   }
+
+//   select.addEventListener("change", (evt) => {
+//     updateFlag(evt.target);
+//   });
+// }
+
+// const updateFlag = (element) => {
+//   let currCode = element.value;
+//   let countryCode = countryList[currCode];
+//   let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+//   let img = element.parentElement.querySelector("img");
+//   img.src = newSrc;
+// };
+
+// btn.addEventListener("click", (evt) => {
+//   evt.preventDefault();
+//   let amount = document.querySelector(".amount input");
+//   let amtVal = amount.value;
+//   if (amtVal === "" || amtVal < 0) {
+//     amtVal = 1;
+//     amount.value = "1";
+//   }
+
+//   const URL = `${BASE_URL}/${fromCurr}/${toCurr}.json`
+// });
+
+
+
+
+
+
+// yahan par 
+// ( const URL = `${BASE_URL}/${fromCurr}/${toCurr}.json` or `${BASE_URL}/${fromCurr}/${toCurr}` )
+// from currency ( ${fromCurr} )
+// and to currency ( ${toCurr} )
+// ( const URL = `${BASE_URL}/${fromCurr}/${toCurr}.json` or `${BASE_URL}/${fromCurr}/${toCurr}` )
+// ko access karne ke liye
+// hum upar (just below const btn = document. ---)
+// access kar lete hai - const from currency
+// const fromCurr =
+
+// humare pas ho jayegi document dot
+// const fromCurr = document.
+// querySelector()
+// const fromCurr = document.querySelector()
+
+// hum apne from ke andar se (see html)
+// const fromCurr = document.querySelector(".from")
+// select ko access kar rahe hai
+// const fromCurr = document.querySelector(".from select")
+
+// and same cheej ( const fromCurr = document.querySelector(".from select") )
+// ho jayegi to currency ke liye ( ${toCurr} )
+// ( const URL = `${BASE_URL}/${fromCurr}/${toCurr}.json` or `${BASE_URL}/${fromCurr}/${toCurr}` )
+// to yahan ( just below const fromCurr = )
+// to currency ke liye ( const toCurr = )
+// to ke andar se (see html)
+// hum apne select ko access karenge
+
+// const fromCurr = document.querySelector(".from select")
+// const toCurr = document.querySelector(".to select")
+
+// to yeh ( ${fromCurr} ) humare pas from currency aa jayegi
+// yeh ( ${toCurr} ) humare pas to currency aa jayegi
+// ( const URL = `${BASE_URL}/${fromCurr}/${toCurr}.json` or `${BASE_URL}/${fromCurr}/${toCurr}` , see code )
+
+// pehle hum chahein to console.log karwa sakte hai
+// apni from currency ( fromCurr ) 
+// and apni to currency ( toCurr ) ki value ko
+// console.log(fromCurr, toCurr)
+
+// ise 
+// ( const URL = `${BASE_URL}/${fromCurr}/${toCurr}.json` or `${BASE_URL}/${fromCurr}/${toCurr}` , see code )
+// ek bar comment out kar dete hai
+
+// const BASE_URL = "https://api.frankfurter.dev/v2/providers/ecb/rate";
+
+// const dropdowns = document.querySelectorAll(".dropdown select");
+// const btn = document.querySelector("form button");
+// const fromCurr = document.querySelector(".from select");
+// const toCurr = document.querySelector(".to select")
+
+
+// for (const select of dropdowns) {
+//   for (const currCode in countryList) {
+//     let newOption = document.createElement("option");
+//     newOption.innerText = currCode;
+//     newOption.value = currCode;
+//     if (select.name === "from" && currCode === "USD") {
+//       newOption.selected = "selected";
+//     } else if (select.name === "to" && currCode === "INR") {
+//       newOption.selected = "selected";
+//     }
+//     select.append(newOption);
+//   }
+
+//   select.addEventListener("change", (evt) => {
+//     updateFlag(evt.target);
+//   });
+// }
+
+// const updateFlag = (element) => {
+//   let currCode = element.value;
+//   let countryCode = countryList[currCode];
+//   let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+//   let img = element.parentElement.querySelector("img");
+//   img.src = newSrc;
+// };
+
+// btn.addEventListener("click", (evt) => {
+//   evt.preventDefault();
+//   let amount = document.querySelector(".amount input");
+//   let amtVal = amount.value;
+//   if (amtVal === "" || amtVal < 0) {
+//     amtVal = 1;
+//     amount.value = "1";
+//   }
+
+//   console.log(fromCurr, toCurr)
+// //   const URL = `${BASE_URL}/${fromCurr}/${toCurr}.json`
+// });
+
+// save and refresh
+// for eg abhi humare pas USD hai (1st select)
+// yahan par INR hai (2nd select)
+// jaise hi Get Exchange Rate kiya
+// (click on Get Exchange Rate button)
+// (select name = "from" tag
+// select name = "to" tag, in bc)
+// yeh humare from ki value aa gayi ( select name = "from" tag , in bc )
+// yeh humare to ki value aa gayi ( select name = "to" tag , in bc)
+
+// par yeh ( select name = "from" tag , in bc ) ( select name = "to" tag , in bc)
+// kya hai 
+// yeh ( select name = "from" tag , in bc ) ( select name = "to" tag , in bc)
+// poora ka poora element hai
+
+// hume poora element nahi chahiye
+// hume to iski ( select name = "from" tag , in bc ) ( select name = "to" tag , in bc)
+// value chahiye
+// to dot value humare kaam ki cheej hai
+// console.log(fromCurr.value, toCurr.value)
+
+
+
+
+// const BASE_URL = "https://api.frankfurter.dev/v2/providers/ecb/rate";
+
+// const dropdowns = document.querySelectorAll(".dropdown select");
+// const btn = document.querySelector("form button");
+// const fromCurr = document.querySelector(".from select");
+// const toCurr = document.querySelector(".to select")
+
+
+// for (const select of dropdowns) {
+//   for (const currCode in countryList) {
+//     let newOption = document.createElement("option");
+//     newOption.innerText = currCode;
+//     newOption.value = currCode;
+//     if (select.name === "from" && currCode === "USD") {
+//       newOption.selected = "selected";
+//     } else if (select.name === "to" && currCode === "INR") {
+//       newOption.selected = "selected";
+//     }
+//     select.append(newOption);
+//   }
+
+//   select.addEventListener("change", (evt) => {
+//     updateFlag(evt.target);
+//   });
+// }
+
+// const updateFlag = (element) => {
+//   let currCode = element.value;
+//   let countryCode = countryList[currCode];
+//   let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+//   let img = element.parentElement.querySelector("img");
+//   img.src = newSrc;
+// };
+
+// btn.addEventListener("click", (evt) => {
+//   evt.preventDefault();
+//   let amount = document.querySelector(".amount input");
+//   let amtVal = amount.value;
+//   if (amtVal === "" || amtVal < 0) {
+//     amtVal = 1;
+//     amount.value = "1";
+//   }
+
+//   console.log(fromCurr.value, toCurr.value)
+// //   const URL = `${BASE_URL}/${fromCurr}/${toCurr}.json`
+// });
+
+
+// save and refersh
+// yeh from USD (1st select) to INR (2nd select)
+// jaise hi kiya (click on Get Exchange Rate)
+// (USD INR in bc)
+// USD INR aa gaya
+
+// agar yahan par I would have done SRD (1st select)
+// Get Exchange Rate button
+// SRD INR in bc
+// to yeh SRD INR aa gaya
+
+// to iss tarike se humari jo value hai
+// ( console.log(fromCurr.value, toCurr.value) )
+// use hume access karna hai
+
+// ise ( console.log(fromCurr.value, toCurr.value) )
+// comment out kar dete hai
+// yahan par 
+// ( const URL = `${BASE_URL}/${fromCurr}/${toCurr}.json` or `${BASE_URL}/${fromCurr}/${toCurr}` , see code )
+// aate hai
+// comment on this
+// ( const URL = `${BASE_URL}/${fromCurr}/${toCurr}.json` or `${BASE_URL}/${fromCurr}/${toCurr}` , see code )
+
+// hum dot value karenge
+// ( const URL = `${BASE_URL}/${fromCurr.value}/${toCurr.value}.json` or `${BASE_URL}/${fromCurr.value}/${toCurr.value}` , see code )
+// infact sirf dot value bhi nahi karna
+// humari yeh jo value hai ( ${fromCurr.value}/${toCurr.value} )
+// capital letters mei aa rahi hai
+// (see bc USD INR , SRD INR)
+
+// par humari jo API hai
+// wo capital letters mei work nahi karti
+// wo small letters mei work karegi
+// ( https://api.frankfurter.dev/v2/providers/ecb/rate/usd/inr mei usd inr )
+
+// to isiliye ise 
+// ( const URL = `${BASE_URL}/${fromCurr.value}/${toCurr.value}.json` or 
+// `${BASE_URL}/${fromCurr.value}/${toCurr.value}` , see code )
+// hume toLowerCase() karna padega
+// jo string ka method humne padha hua hai already
+
+// ( const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}.json` or 
+// `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}` , see code )
+
+// (1:08:08)
+
+// const BASE_URL = "https://api.frankfurter.dev/v2/providers/ecb/rate";
+
+// const dropdowns = document.querySelectorAll(".dropdown select");
+// const btn = document.querySelector("form button");
+// const fromCurr = document.querySelector(".from select");
+// const toCurr = document.querySelector(".to select")
+
+
+// for (const select of dropdowns) {
+//   for (const currCode in countryList) {
+//     let newOption = document.createElement("option");
+//     newOption.innerText = currCode;
+//     newOption.value = currCode;
+//     if (select.name === "from" && currCode === "USD") {
+//       newOption.selected = "selected";
+//     } else if (select.name === "to" && currCode === "INR") {
+//       newOption.selected = "selected";
+//     }
+//     select.append(newOption);
+//   }
+
+//   select.addEventListener("change", (evt) => {
+//     updateFlag(evt.target);
+//   });
+// }
+
+// const updateFlag = (element) => {
+//   let currCode = element.value;
+//   let countryCode = countryList[currCode];
+//   let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+//   let img = element.parentElement.querySelector("img");
+//   img.src = newSrc;
+// };
+
+// btn.addEventListener("click", (evt) => {
+//   evt.preventDefault();
+//   let amount = document.querySelector(".amount input");
+//   let amtVal = amount.value;
+//   if (amtVal === "" || amtVal < 0) {
+//     amtVal = 1;
+//     amount.value = "1";
+//   }
+
+// //   console.log(fromCurr.value, toCurr.value)
+//   const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}.json`
+// });
+
+// save kiya ,
+// isse
+// ( const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}.json` or
+// `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}` ) 
+//  humare pas kya ayega
+
+// iss url
+// ( const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}.json` or
+// `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}` ) 
+// par jab request bhejenge 
+// to humare pas humara exchange rate ayega
+// (1:08:20)
+
+// to let 
+// let
+// ya jo bhi response humare pas aata hai
+// let response = 
+// fetch ko hum call karenge
+// let response = await fetch()
+// with our URL
+// let response = await fetch(URL)
+
+// and await ( let response = await fetch(URL) )
+// use karne ke liye hume kya karna padega
+// iss function ( btn.addEventListener("click", (evt) => {} , mei (evt) => {} )
+// ko hume async banana padega
+
+// function ( btn.addEventListener("click", (evt) => {} , mei (evt) => {} )
+// ko async banane ke liye
+// hume yahan ( btn.addEventListener("click", (evt) => {} , mei (evt) => {} )
+// likhna padega async
+
+// const BASE_URL = "https://api.frankfurter.dev/v2/providers/ecb/rate";
+
+// const dropdowns = document.querySelectorAll(".dropdown select");
+// const btn = document.querySelector("form button");
+// const fromCurr = document.querySelector(".from select");
+// const toCurr = document.querySelector(".to select")
+
+
+// for (const select of dropdowns) {
+//   for (const currCode in countryList) {
+//     let newOption = document.createElement("option");
+//     newOption.innerText = currCode;
+//     newOption.value = currCode;
+//     if (select.name === "from" && currCode === "USD") {
+//       newOption.selected = "selected";
+//     } else if (select.name === "to" && currCode === "INR") {
+//       newOption.selected = "selected";
+//     }
+//     select.append(newOption);
+//   }
+
+//   select.addEventListener("change", (evt) => {
+//     updateFlag(evt.target);
+//   });
+// }
+
+// const updateFlag = (element) => {
+//   let currCode = element.value;
+//   let countryCode = countryList[currCode];
+//   let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+//   let img = element.parentElement.querySelector("img");
+//   img.src = newSrc;
+// };
+
+// btn.addEventListener("click", async (evt) => {
+//   evt.preventDefault();
+//   let amount = document.querySelector(".amount input");
+//   let amtVal = amount.value;
+//   if (amtVal === "" || amtVal < 0) {
+//     amtVal = 1;
+//     amount.value = "1";
+//   }
+
+// //   console.log(fromCurr.value, toCurr.value)
+//   const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}.json`
+//   let response = await fetch(URL)
+// });
+
+// save 
+// and apne response ko hum print karwayenge
+// console.log(response)
+
+
+
+// const BASE_URL = "https://api.frankfurter.dev/v2/providers/ecb/rate";
+
+// const dropdowns = document.querySelectorAll(".dropdown select");
+// const btn = document.querySelector("form button");
+// const fromCurr = document.querySelector(".from select");
+// const toCurr = document.querySelector(".to select")
+
+
+// for (const select of dropdowns) {
+//   for (const currCode in countryList) {
+//     let newOption = document.createElement("option");
+//     newOption.innerText = currCode;
+//     newOption.value = currCode;
+//     if (select.name === "from" && currCode === "USD") {
+//       newOption.selected = "selected";
+//     } else if (select.name === "to" && currCode === "INR") {
+//       newOption.selected = "selected";
+//     }
+//     select.append(newOption);
+//   }
+
+//   select.addEventListener("change", (evt) => {
+//     updateFlag(evt.target);
+//   });
+// }
+
+// const updateFlag = (element) => {
+//   let currCode = element.value;
+//   let countryCode = countryList[currCode];
+//   let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+//   let img = element.parentElement.querySelector("img");
+//   img.src = newSrc;
+// };
+
+// btn.addEventListener("click", async (evt) => {
+//   evt.preventDefault();
+//   let amount = document.querySelector(".amount input");
+//   let amtVal = amount.value;
+//   if (amtVal === "" || amtVal < 0) {
+//     amtVal = 1;
+//     amount.value = "1";
+//   }
+
+// //   console.log(fromCurr.value, toCurr.value)
+//   const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}.json`
+//   let response = await fetch(URL)
+//   console.log(response);
+// });
+
+// save and refresh
+// (check both with .json and without .json)
+// Get Exchange Rate kiya
+// humare pas kuch Response aya API mei
+// ( Response {type: 'cors', url: 'https://api.frankfurter.dev/v2/providers/ecb/rate/usd/inr.json', redirected: false, status: 200, ok: true, …} 
+// in bc )
+
+// (open Response in bc)
+// status 200 hai
+// matlab sari cheejein achhe se work kar rahi hai
+// (1:08:56)
+
+// ab iss response ( let response = await fetch(URL) ) 
+// se hume isse data pass (parse) karna padega
+// to let data =
+// let data =
+// await 
+// let data = await
+// response.json()
+// let data = await response.json()
+
+// ab hum kya karenge
+// apne data ko print karwayenge
+// console.log(response) ko console.log(data) kar diya
+
+// let data = await response.json()
+// console.log(data);
+
+
+
+
+// const BASE_URL = "https://api.frankfurter.dev/v2/providers/ecb/rate";
+
+// const dropdowns = document.querySelectorAll(".dropdown select");
+// const btn = document.querySelector("form button");
+// const fromCurr = document.querySelector(".from select");
+// const toCurr = document.querySelector(".to select")
+
+
+// for (const select of dropdowns) {
+//   for (const currCode in countryList) {
+//     let newOption = document.createElement("option");
+//     newOption.innerText = currCode;
+//     newOption.value = currCode;
+//     if (select.name === "from" && currCode === "USD") {
+//       newOption.selected = "selected";
+//     } else if (select.name === "to" && currCode === "INR") {
+//       newOption.selected = "selected";
+//     }
+//     select.append(newOption);
+//   }
+
+//   select.addEventListener("change", (evt) => {
+//     updateFlag(evt.target);
+//   });
+// }
+
+// const updateFlag = (element) => {
+//   let currCode = element.value;
+//   let countryCode = countryList[currCode];
+//   let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+//   let img = element.parentElement.querySelector("img");
+//   img.src = newSrc;
+// };
+
+// btn.addEventListener("click", async (evt) => {
+//   evt.preventDefault();
+//   let amount = document.querySelector(".amount input");
+//   let amtVal = amount.value;
+//   if (amtVal === "" || amtVal < 0) {
+//     amtVal = 1;
+//     amount.value = "1";
+//   }
+
+// //   console.log(fromCurr.value, toCurr.value)
+//   const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}.json`
+//   let response = await fetch(URL)
+//   let data = await response.json()
+//   console.log(data);
+// });
+
+// save and refresh kiya
+// Get Exchange Rate pe click kiya
+// {date: '2026-11-27', base: 'USD', quote: 'INR', rate: 93 , in bc}
+// exchange rate aa gaya
+// jisme data hai
+// (open bc o/p , date: "2026-11-27")
+
+// aur humare pas humara exchange rate hai
+// (open bc o/p , rate: 93)
+// exchange rate is basically this value
+// (open bc o/p , rate: 93)
+
+// ab yeh value (open bc o/p , rate: 93)
+// kaise access karein
+// jo humara rate hoga
+// let rate =
+// ( let rate = just below let data = await response.json() )
+// 1:09:22
 
