@@ -4,6 +4,7 @@ const dropdowns = document.querySelectorAll(".dropdown select");
 const btn = document.querySelector("form button");
 const fromCurr = document.querySelector(".from select");
 const toCurr = document.querySelector(".to select")
+const msg = document.querySelector(".msg")
 
 
 for (const select of dropdowns) {
@@ -41,10 +42,12 @@ btn.addEventListener("click", async (evt) => {
     amount.value = "1";
   }
 
-//   console.log(fromCurr.value, toCurr.value)
-  const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}.json`
+  // console.log(fromCurr.value, toCurr.value)
+  const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}`
   let response = await fetch(URL)
   let data = await response.json()
-  let rate = data[toCurr.value.toLowerCase()]
-  console.log(rate);
+  let rate = data["rate"]
+  
+  let finalAmount = amountVal * rate
+  msg.innerText = `${amtVal} ${fromCurr.value} = ${finalAmount} ${toCurr.value}`
 });
