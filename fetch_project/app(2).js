@@ -2580,3 +2580,484 @@
 
 // save and refresh
 // 1:12:20
+// I want to convert 1 USD to INR
+// 1 in Enter Amount
+// Get Exchange Rate click
+// ( app.js:51 Uncaught (in promise) ReferenceError: amountVal is not defined
+//     at HTMLButtonElement.<anonymous> (app.js:51:21) )
+
+// amountVal is not defined (see bc o/p)
+// this is amtVal i believe
+// ( let finalAmount = amtVal * rate )
+// ise amtVal humne rakha hai 
+// ( let amtVal = amount.value; )
+
+// Re-write full code
+
+// const BASE_URL = "https://api.frankfurter.dev/v2/providers/ecb/rate";
+
+// const dropdowns = document.querySelectorAll(".dropdown select");
+// const btn = document.querySelector("form button");
+// const fromCurr = document.querySelector(".from select");
+// const toCurr = document.querySelector(".to select")
+// const msg = document.querySelector(".msg")
+
+
+// for (const select of dropdowns) {
+//   for (const currCode in countryList) {
+//     let newOption = document.createElement("option");
+//     newOption.innerText = currCode;
+//     newOption.value = currCode;
+//     if (select.name === "from" && currCode === "USD") {
+//       newOption.selected = "selected";
+//     } else if (select.name === "to" && currCode === "INR") {
+//       newOption.selected = "selected";
+//     }
+//     select.append(newOption);
+//   }
+
+//   select.addEventListener("change", (evt) => {
+//     updateFlag(evt.target);
+//   });
+// }
+
+// const updateFlag = (element) => {
+//   let currCode = element.value;
+//   let countryCode = countryList[currCode];
+//   let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+//   let img = element.parentElement.querySelector("img");
+//   img.src = newSrc;
+// };
+
+// btn.addEventListener("click", async (evt) => {
+//   evt.preventDefault();
+//   let amount = document.querySelector(".amount input");
+//   let amtVal = amount.value;
+//   if (amtVal === "" || amtVal < 0) {
+//     amtVal = 1;
+//     amount.value = "1";
+//   }
+
+//   // console.log(fromCurr.value, toCurr.value)
+//   const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}`
+//   let response = await fetch(URL)
+//   let data = await response.json()
+//   let rate = data["rate"]
+  
+//   let finalAmount = amtVal * rate
+//   msg.innerText = `${amtVal} ${fromCurr.value} = ${finalAmount} ${toCurr.value}`
+// });
+
+// save and refresh
+// dubara se
+// 1 USD ko INR mei convert karna hai
+// 1 in  Enter Amount
+// Get Exchange Rate click
+// 1 USD = 92.5 INR in browser
+// this is the exchange rate ( 1 USD = 92.5 INR in browser )
+// humare pas convert hoke aa gaya
+
+// mujhe 10 Dollar ko INR mei convert karna hai
+// 10 in  Enter Amount
+// Get Exchange Rate click
+// 10 USD = 925 INR in browser
+// to it is 925 Rupees
+
+// mujhe 1000 Dollars ko INR mei convert karna hai
+// 1000 in  Enter Amount
+// Get Exchange Rate click
+// 1000 USD = 92500 INR in browser
+// wo humare pas aa gaya
+
+// agar hum lets suppose
+// 1000 Rupees ko
+// Euro mei convert karna chahte hai
+// INR 1st select, EUR 2nd select
+// 1000 in Enter Amount
+// Get Exchange Rate click
+// 1000 INR = 9.9115 EUR in browser
+// to 1000 Rupees = 9.9115 EUROS dikha raha hai
+
+// hum chahein to internet pe search kar sakte hai
+// 1000 inr to euro in browser search
+// 9.90 Euro
+// it is 9.90 Euro
+// to yahan (project mei) dikha raha hai
+// 1000 INR = 9.9115 EUR in browser
+
+// to basically humare (mam ke) API mei
+// bilkul latest updated data humare pas
+// nahi hai
+// but near about matlab similar data hai
+// API ka jo data hai ,
+// hum ek different API use kar sakte hai
+// par humari app almost functional hai
+
+// matlab if convert it into AUD
+// (INR in 1st select , AUD in 2nd select)
+// 1000 in Enter Amount
+// Get Exchange Rate click
+// 1000 INR = 16.258000000000003 AUD in browser
+// to 1000 INR is 16.25.... AUD dikha raha hai
+
+// 1000 inr to aud in browser search
+// 16.22 Australian Dollar
+// and internet pe it is also 16.22
+// to it is near about accurate not very accurate
+// but haa near about hume mil raha hai
+// apna exchange rate
+
+// to cheejein humare liye sari ki sari
+// yahan par work kar rahi hai
+
+// humari jo default amount hai
+// (index.html)
+// use hum 100 ki jagah 
+// we can also make it equal to 1
+
+// (<div class="amount">
+//   <p>Enter Amount</p>
+//   <input value="1" type="text" />
+// </div> , see index.html)
+
+// ... so that it becomes simpler
+
+// also hum ek aur cheej add kar dete hai
+// ki jab first time humara document load hoga
+// to hum apne jo document hai
+// (1:14:05)
+// (just below const msg = ...)
+// document
+// uspar (document par)
+// ek eventListener add kar sakte hai
+// document.addEventListener()
+
+// ki jab first time humara document load hoga
+// document.addEventListener("load")
+// to uss case mei hume kya chahiye
+// document.addEventListener("load", () => {
+
+// })
+
+// uss case mei hum apne yeh sare kaam basically
+// ( btn.addEventListener("click", async (evt) => {}
+// mei evt.preventDefault(); ke baad ka sara code )
+// karna chahte hai
+// (1:14:16)
+
+// ki hum shuruaat ( jab document / webpage 1st time load ho ) 
+// mei hi ek jo humara default hai
+// USD to INR conversion ( see browser 1st select and 2nd select )
+// uske liye cheejein dikhana chahte hai
+
+// to itne part
+// ( btn.addEventListener("click", async (evt) => {}
+// mei evt.preventDefault(); ke baad ka sara code )
+// ko cut karke we can create another function
+// we can call it updateExchangeRate
+// ( just below btn.addEventListener("click", async (evt) => {} )
+
+// and const updateExchangeRate =
+// const updateExchangeRate = () => {
+//     ( paste the cutted part )
+// }
+
+// we can make this function async
+// const updateExchangeRate = async () => {
+//     ( paste the cutted part )
+// }
+
+// and ab hume isko ( btn.addEventListener("click", async (evt) => {} )
+// async banane ki jarurat nahi hai
+
+// btn.addEventListener("click", (evt) => {
+//   evt.preventDefault();
+
+// });
+
+// to basically yahan par ( inside btn.addEventListener("click", (evt) => { )
+// hum call karenge
+// apne updateExchangeRate ko -- updateExchangeRate()
+
+// btn.addEventListener("click", (evt) => {
+//   evt.preventDefault();
+//   updateExchangeRate()
+// });
+
+// isko save kar lete hai
+// to jaise hi humara page load ho (1st time load ho)
+// ( document.addEventListener("load", () => {}) )
+// vaise hi hum apne updateExchangeRate ko call karna chahte hai -- updateExchangeRate()
+
+// document.addEventListener("load", () => {
+//   updateExchangeRate()
+// })
+
+// Re-write full code
+
+// const BASE_URL = "https://api.frankfurter.dev/v2/providers/ecb/rate";
+
+// const dropdowns = document.querySelectorAll(".dropdown select");
+// const btn = document.querySelector("form button");
+// const fromCurr = document.querySelector(".from select");
+// const toCurr = document.querySelector(".to select");
+// const msg = document.querySelector(".msg");
+
+// document.addEventListener("load", () => {
+//   updateExchangeRate()
+// })
+
+// for (const select of dropdowns) {
+//   for (const currCode in countryList) {
+//     let newOption = document.createElement("option");
+//     newOption.innerText = currCode;
+//     newOption.value = currCode;
+//     if (select.name === "from" && currCode === "USD") {
+//       newOption.selected = "selected";
+//     } else if (select.name === "to" && currCode === "INR") {
+//       newOption.selected = "selected";
+//     }
+//     select.append(newOption);
+//   }
+
+//   select.addEventListener("change", (evt) => {
+//     updateFlag(evt.target);
+//   });
+// }
+
+// const updateFlag = (element) => {
+//   let currCode = element.value;
+//   let countryCode = countryList[currCode];
+//   let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+//   let img = element.parentElement.querySelector("img");
+//   img.src = newSrc;
+// };
+
+// btn.addEventListener("click", (evt) => {
+//   evt.preventDefault();
+//   updateExchangeRate();
+// });
+
+// const updateExchangeRate = async () => {
+//   let amount = document.querySelector(".amount input");
+//   let amtVal = amount.value;
+//   if (amtVal === "" || amtVal < 0) {
+//     amtVal = 1;
+//     amount.value = "1";
+//   }
+
+//   // console.log(fromCurr.value, toCurr.value)
+//   const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}`;
+//   let response = await fetch(URL);
+//   let data = await response.json();
+//   let rate = data["rate"];
+
+//   let finalAmount = amtVal * rate;
+//   msg.innerText = `${amtVal} ${fromCurr.value} = ${finalAmount} ${toCurr.value}`;
+// };
+
+// save and refresh
+// to shuruaat mei yeh value 
+// ( 1USD = 80INR , browser message just above Get Exchange Rate button ) 
+// humare pas update hoke aani chahiye thi
+// updateExchangeRate...
+// what is this error we are getting...
+// (issues in browser after right click inspect ...)
+
+// yeh sari cheejein hum remove kar dete hai
+// ( // console.log(fromCurr.value, toCurr.value) inside const updateExchangeRate = async () => {} )
+// and we can also put this ( const updateExchangeRate = async () => {} )
+// updateExchangeRate at the top of
+// the page or probably here
+// ( just above const updateFlag = (element) => {} )
+
+// and event listeners ko ( document.addEventListener("load", () => {} )
+// hum last mei add kar dete hai
+
+// Re-write full code
+
+// const BASE_URL = "https://api.frankfurter.dev/v2/providers/ecb/rate";
+
+// const dropdowns = document.querySelectorAll(".dropdown select");
+// const btn = document.querySelector("form button");
+// const fromCurr = document.querySelector(".from select");
+// const toCurr = document.querySelector(".to select");
+// const msg = document.querySelector(".msg");
+
+
+// for (const select of dropdowns) {
+//   for (const currCode in countryList) {
+//     let newOption = document.createElement("option");
+//     newOption.innerText = currCode;
+//     newOption.value = currCode;
+//     if (select.name === "from" && currCode === "USD") {
+//       newOption.selected = "selected";
+//     } else if (select.name === "to" && currCode === "INR") {
+//       newOption.selected = "selected";
+//     }
+//     select.append(newOption);
+//   }
+
+//   select.addEventListener("change", (evt) => {
+//     updateFlag(evt.target);
+//   });
+// }
+
+// const updateExchangeRate = async () => {
+//   let amount = document.querySelector(".amount input");
+//   let amtVal = amount.value;
+//   if (amtVal === "" || amtVal < 0) {
+//     amtVal = 1;
+//     amount.value = "1";
+//   }
+
+//   // console.log(fromCurr.value, toCurr.value)
+//   const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}`;
+//   let response = await fetch(URL);
+//   let data = await response.json();
+//   let rate = data["rate"];
+
+//   let finalAmount = amtVal * rate;
+//   msg.innerText = `${amtVal} ${fromCurr.value} = ${finalAmount} ${toCurr.value}`;
+// };
+
+// const updateFlag = (element) => {
+//   let currCode = element.value;
+//   let countryCode = countryList[currCode];
+//   let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+//   let img = element.parentElement.querySelector("img");
+//   img.src = newSrc;
+// };
+
+// btn.addEventListener("click", (evt) => {
+//   evt.preventDefault();
+//   updateExchangeRate();
+// });
+
+// document.addEventListener("load", () => {
+//   updateExchangeRate()
+// })
+
+// save and refresh
+// 1USD = 80INR in browser message
+// ok yeh event listener ( document.addEventListener("load", () => {} )
+// isliye nahi
+// chal raha 
+// kyuki hume window par add karna hai apna
+
+// window.addEventListener("load", () => {
+//   updateExchangeRate()
+// })
+
+// Re-write full code
+
+// const BASE_URL = "https://api.frankfurter.dev/v2/providers/ecb/rate";
+
+// const dropdowns = document.querySelectorAll(".dropdown select");
+// const btn = document.querySelector("form button");
+// const fromCurr = document.querySelector(".from select");
+// const toCurr = document.querySelector(".to select");
+// const msg = document.querySelector(".msg");
+
+
+// for (const select of dropdowns) {
+//   for (const currCode in countryList) {
+//     let newOption = document.createElement("option");
+//     newOption.innerText = currCode;
+//     newOption.value = currCode;
+//     if (select.name === "from" && currCode === "USD") {
+//       newOption.selected = "selected";
+//     } else if (select.name === "to" && currCode === "INR") {
+//       newOption.selected = "selected";
+//     }
+//     select.append(newOption);
+//   }
+
+//   select.addEventListener("change", (evt) => {
+//     updateFlag(evt.target);
+//   });
+// }
+
+// const updateExchangeRate = async () => {
+//   let amount = document.querySelector(".amount input");
+//   let amtVal = amount.value;
+//   if (amtVal === "" || amtVal < 0) {
+//     amtVal = 1;
+//     amount.value = "1";
+//   }
+
+//   // console.log(fromCurr.value, toCurr.value)
+//   const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}`;
+//   let response = await fetch(URL);
+//   let data = await response.json();
+//   let rate = data["rate"];
+
+//   let finalAmount = amtVal * rate;
+//   msg.innerText = `${amtVal} ${fromCurr.value} = ${finalAmount} ${toCurr.value}`;
+// };
+
+// const updateFlag = (element) => {
+//   let currCode = element.value;
+//   let countryCode = countryList[currCode];
+//   let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+//   let img = element.parentElement.querySelector("img");
+//   img.src = newSrc;
+// };
+
+// btn.addEventListener("click", (evt) => {
+//   evt.preventDefault();
+//   updateExchangeRate();
+// });
+
+// window.addEventListener("load", () => {
+//   updateExchangeRate()
+// })
+
+// save and refresh
+// 1 USD = 92.5 INR in browser message
+// to iss bar shuruaat mei hi humare pas
+// update hoke aa rahi hai values
+// ( 1 USD = 92.5 INR in browser message )
+
+// ab kuch kuch examples hai
+// jinpar hum run kar sakte hai apne code ko
+// for eg i want to convert
+// 100 Rupees Indian Rupees
+// into Nepali Rupee
+// 100 in Enter amount
+// Get Exchange Rate click
+// (100 INR = NaN NPR)
+// to yeh humare pas conversion hokar aa gaya
+
+// convert 100 INR ko JPY
+// 100 INR = 172.82999999999998 JPY
+// to humare pas conversion aa gaya
+// ( 100 INR = 172.82999999999998 JPY )
+
+// convert 100 USD to JPY ya AUD
+// 100 USD = 150.39000000000001 AUD
+// to yeh humare pas conversion aa gaya
+// ( 100 USD = 150.39000000000001 AUD )
+
+// to humara jo currency converter hai wo humare liye
+// completely kaam kar raha hai
+// (1:16:10)
+
+// (1:16:42)
+// major jo concepts hote hai
+// humare frontend ke unko
+// humne cover kar liya hai
+
+// uske baad hum chahein to
+// ab jakar js ke andar node js ko explore
+// kar sakte hai
+// backend ko explore kar sakte hai
+// react js ko seekh sakte hai
+// bahut sare...
+
+// infact unlimited cheejein hai js
+// ke andar seekhne ke liye
+// unhe jakar hum chahein to explore
+// kar sakte hai
+
+// Class End
